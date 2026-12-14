@@ -1,7 +1,7 @@
 from sportsipy.mlb.teams import Teams
 import os
 import pandas as pd
-import duckdb
+import mlbdb
 import mlbvars
 # import datevars
 # import gspread
@@ -54,8 +54,7 @@ dateString = datetime.strftime(datetime.now(), '%Y_%m_%d')
 
 # save to DuckDB: replace the 'season' table with today's standings
 print('Writing to DuckDB.')
-db_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mlb.duckdb')
-with duckdb.connect(db_path) as con:
+with mlbdb.connect() as con:
     con.execute('CREATE OR REPLACE TABLE season AS SELECT * FROM league_df')
 
 print('Script complete.')
