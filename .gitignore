@@ -7,3 +7,8 @@ PbP/2015 Start PbP.csv
 PbP/creds.py
 Notebooks/index.html
 Notebooks/plotlysecret.py
+*.json
+*.duckdb
+*.duckdb.wal
+__pycache__/
+df.csv
