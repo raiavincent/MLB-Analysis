@@ -1,0 +1,22 @@
+name: Pull Statcast
+
+# Adds yesterday's pitches to MotherDuck each morning during the season.
+# Scheduled runs only happen once this file is on the default branch (main).
+on:
+  schedule:
+    - cron: '0 11 * 3-11 *'  # 11:00 UTC daily, March through November
+  workflow_dispatch:  # "Run workflow" button in the Actions tab
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pybaseball duckdb
+      - run: python PbP/pullAllPbPpy.py --no-backfill
+        env:
+          MOTHERDUCK_TOKEN: ${{ secrets.MOTHERDUCK_TOKEN }}

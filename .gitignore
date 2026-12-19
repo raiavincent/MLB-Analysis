@@ -8,3 +8,8 @@ PbP/creds.py
 Notebooks/index.html
 Notebooks/plotlysecret.py
 mycreds.txt
+*.json
+*.duckdb
+*.duckdb.wal
+__pycache__/
+df.csv
