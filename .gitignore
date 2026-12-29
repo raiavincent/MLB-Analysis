@@ -3,3 +3,13 @@ mlbSecrets.py
 client_secrets.json
 PbP/valuesheet-64e2835ccf11.json
 PbP/2015 Start PbP.csv
+*.pbix
+PbP/creds.py
+Notebooks/index.html
+Notebooks/plotlysecret.py
+mycreds.txt
+*.json
+*.duckdb
+*.duckdb.wal
+__pycache__/
+df.csv

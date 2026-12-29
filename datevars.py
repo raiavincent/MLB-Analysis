@@ -2,7 +2,7 @@
 
 import datetime
 
-start = datetime.datetime.strptime("01-04-2021", "%d-%m-%Y")
-end = datetime.datetime.strptime("03-10-2021", "%d-%m-%Y")
+start = datetime.datetime.strptime("2021-04-01", "%Y-%m-%d")
+end = datetime.datetime.strptime("2026-12-31", "%Y-%m-%d")
 
-season = '2021'
+season = '2026' 
