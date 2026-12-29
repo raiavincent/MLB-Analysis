@@ -7,7 +7,7 @@ WITH rawruns AS (SELECT
     CONCAT(inning_topbot,inning) AS Inninghalf,
     SUM((post_bat_score - bat_score)) AS runsScored
 FROM 
-    `valuesheet.MLB.hitting_data`
+    statcast
 GROUP BY 
     Inning,
     Inninghalf

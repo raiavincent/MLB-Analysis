@@ -9,26 +9,20 @@ CREATE TEMP FUNCTION getYear(x DATE)
     RETURNS INT64
     AS (EXTRACT(year FROM x));
 
---Get chapman's fastest pitches grouped by pitch and year
+--Get chapman's pitches with year (one row per pitch, so no GROUP BY or pitch_id needed)
 
 WITH pitches AS (SELECT
-    getYear(gd.game_date) AS year,
-    max(pv.release_speed) AS fastest_pitch,
-    pv.pitch_type,
-    pv.pitch_id
+    getYear(game_date) AS year,
+    release_speed AS fastest_pitch,
+    pitch_type,
+    pitch_name,
+    plate_x,
+    plate_z
 FROM
-    `valuesheet.MLB.pitching_view` AS pv
-LEFT JOIN 
-    `valuesheet.MLB.game_data` AS gd ON pv.game_pk = gd.game_pk
+    statcast
 WHERE 
-    pv.pitcher_full = "Aroldis Chapman"
-    AND pv.pitch_type NOT IN (seam4)
-GROUP BY
-    year,
-    pv.pitch_type,
-    pv.pitch_id
-ORDER BY
-    fastest_pitch DESC
+    player_name = 'Chapman, Aroldis'
+    AND pitch_type NOT IN (seam4)
 ),
 
 -- Rank his fastest pitches by pitch
@@ -36,8 +30,10 @@ ORDER BY
 pitchrank AS (SELECT 
     year,
     pitch_type,
+    pitch_name,
     fastest_pitch,
-    pitch_id,
+    plate_x,
+    plate_z,
     RANK() OVER(PARTITION BY pitch_type ORDER BY fastest_pitch DESC) AS Rank
 FROM
     pitches
@@ -51,7 +47,9 @@ yearrank AS (SELECT
     year,
     fastest_pitch,
     pitch_type,
-    pitch_id,
+    pitch_name,
+    plate_x,
+    plate_z,
     RANK() OVER(PARTITION BY year ORDER BY fastest_pitch DESC) AS rankyear
 FROM 
     pitchrank
@@ -61,17 +59,13 @@ ORDER BY
 -- Select the best 1 rank pitches by year
 
 SELECT
-    yr.year,
-    yr.fastest_pitch,
-    pr.pitch_name,
-    pv.plate_x,
-    pv.plate_z
+    year,
+    fastest_pitch,
+    pitch_name,
+    plate_x,
+    plate_z
 FROM 
-    yearrank AS yr
-LEFT JOIN 
-    `valuesheet.MLB.pitch_ref` AS pr ON yr.pitch_type = pr.pitch_type
-INNER JOIN 
-    `valuesheet.MLB.pitching_view` AS pv ON yr.pitch_id = pv.pitch_id
+    yearrank
 WHERE 
     rankyear = 1
 ORDER BY 

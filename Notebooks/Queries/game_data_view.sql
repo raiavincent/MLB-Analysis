@@ -4,5 +4,5 @@ SELECT DISTINCT
     home_team,
     away_team,
     game_type
-FROM `valuesheet.MLB.statcast`
+FROM statcast
 ORDER BY game_date DESC

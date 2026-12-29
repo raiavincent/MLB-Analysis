@@ -32,10 +32,6 @@ SELECT
   CONCAT(game_pk,at_bat_number,pitch_number) AS pitch_id,
   CONCAT(game_pk,at_bat_number) AS at_bat_id,
   CONCAT(game_pk,inning_topbot,inning) AS inning_id,
-  MLBNAME AS pitcher_full
+  player_name AS pitcher_full
 FROM
-  `valuesheet.MLB.statcast`
-LEFT JOIN
-  `valuesheet.MLB.player_ids`
-ON
-  MLBID = pitcher
+  statcast

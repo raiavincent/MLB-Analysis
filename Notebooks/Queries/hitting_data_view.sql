@@ -23,5 +23,5 @@ SELECT
     CONCAT(game_pk,inning_topbot,inning) AS inning_id,
     MLBNAME AS batter_full
 FROM 
-    `valuesheet.MLB.statcast`
-LEFT JOIN `valuesheet.MLB.player_ids`ON MLBID = batter
+    statcast
+LEFT JOIN player_ids ON MLBID = batter

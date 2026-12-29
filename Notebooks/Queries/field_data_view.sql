@@ -1,5 +1,5 @@
 WITH player_names AS(
-  SELECT MLBNAME,MLBID FROM `valuesheet.MLB.player_ids`
+  SELECT MLBNAME,MLBID FROM player_ids 
 )
 
 SELECT
@@ -24,7 +24,7 @@ SELECT
   CF_name.MLBNAME AS center_fielder_full,
   RF_name.MLBNAME AS right_fielder_full
 FROM
-  `valuesheet.MLB.statcast` AS s
+  statcast AS s
 LEFT JOIN
   player_names AS catcher_name
 ON

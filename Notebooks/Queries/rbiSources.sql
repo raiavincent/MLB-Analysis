@@ -5,7 +5,7 @@ CREATE TEMP FUNCTION decround (x FLOAT64) AS (
 WITH totalRuns AS (SELECT
     SUM((post_bat_score - bat_score)) AS runsScored
 FROM 
-    `valuesheet.MLB.hitting_data`
+    statcast
 )
 
 SELECT
@@ -16,7 +16,7 @@ SELECT
     decround(((SUM(post_bat_score - bat_score)/
     (SELECT runsScored FROM totalRuns))*100)) AS pctruns
 FROM 
-    `valuesheet.MLB.hitting_data` AS hd
+    statcast AS hd
 WHERE
     events IN ('single','double','triple','home_run') -- only bring in RBIs
     AND (post_bat_score - bat_score) > 0 -- make sure we only have events where there is a run scored
